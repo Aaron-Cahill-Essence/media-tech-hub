@@ -1,0 +1,20 @@
+stages:
+  - deploy
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      variables:
+        CONFIG_FILE: app_default.yaml
+    - if: $CI_COMMIT_BRANCH == "staging"
+      variables:
+        CONFIG_FILE: app_staging.yaml
+
+deploy:
+  stage: deploy
+  image: google/cloud-sdk:alpine
+  script:
+    - echo $GCP_SERVICE_KEY > gcloud-service-key.json
+    - gcloud auth activate-service-account --key-file gcloud-service-key.json
+    - gcloud config set project $GCP_PROJECT_ID
+    - gcloud app deploy $CONFIG_FILE --promote --quiet

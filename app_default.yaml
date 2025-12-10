@@ -1,0 +1,14 @@
+runtime: custom
+env: flex
+service: default
+service_account: mfg-media-tech-hub-default@essence-mt-mfg-clienttools.iam.gserviceaccount.com
+network:
+  session_affinity: true
+automatic_scaling:
+  min_num_instances: 1
+resources:
+  cpu: 2
+  memory_gb: 12.6
+env_variables:
+  APP_ENV: "production"
+
